@@ -42,7 +42,11 @@
 #define JCOP_VER_4_0    4
 #define JCOP_VER_5_0    5
 #ifndef FW_LIB_ROOT_DIR
+#ifdef __LP64__
+#define FW_LIB_ROOT_DIR "/vendor/lib64/"
+#else
 #define FW_LIB_ROOT_DIR "/vendor/lib/"
+#endif
 #endif
 #ifndef FW_BIN_ROOT_DIR
 #define FW_BIN_ROOT_DIR "/vendor/firmware/"

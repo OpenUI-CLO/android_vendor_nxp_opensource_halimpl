@@ -576,8 +576,12 @@ int phNxpNciHal_MinOpen (){
     NXPLOG_NCIHAL_D("phNxpNciHal_MinOpen(): already open");
     return NFCSTATUS_SUCCESS;
   }
-  setNxpRfConfigPath("/system/vendor/libnfc-nxp_RF.conf");
-  setNxpFwConfigPath("/system/vendor/lib/libsn100u_fw.so");
+  setNxpRfConfigPath("/vendor/etc/libnfc-nxp_RF.conf");
+#ifdef __LP64__
+  setNxpFwConfigPath("/vendor/lib64/libsn100u_fw.so");
+#else
+  setNxpFwConfigPath("/vendor/lib/libsn100u_fw.so");
+#endif
   phNxpNciHal_initializeRegRfFwDnld();
 
   int init_retry_cnt = 0;
@@ -1717,9 +1721,7 @@ int phNxpNciHal_core_initialized(uint8_t* p_core_init_rsp_params) {
 
     status = phNxpNciHal_setGuardTimer();
     if (status != NFCSTATUS_SUCCESS) {
-      NXPLOG_NCIHAL_E("phNxpNciHal_setGuardTimer failed");
-      retry_core_init_cnt++;
-      goto retry_core_init;
+      NXPLOG_NCIHAL_W("phNxpNciHal_setGuardTimer unsupported/failed, continuing");
     } else {
       status = phNxpNciHal_setAutonomousMode();
       if (status != NFCSTATUS_SUCCESS) {
